@@ -28,8 +28,8 @@ export default function ProjectCard({ project }: { project: Project }) {
         <p className="mt-2 font-body text-sm leading-relaxed text-muted">{project.description}</p>
 
         <div className="mt-4 flex flex-wrap gap-2">
-          {project.tags.map((tag) => (
-            <span key={tag} className="rounded-full bg-surface-2 px-2.5 py-1 font-mono text-xs text-accent-2">
+          {Array.from(new Set(project.tags || [])).map((tag, index) => (
+            <span key={`${tag}-${index}`} className="rounded-full bg-surface-2 px-2.5 py-1 font-mono text-xs text-accent-2">
               {tag}
             </span>
           ))}

@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
     ? `Email: ${(contact as any).email}`
     : "No contact info shared yet.";
 
-  const systemPrompt = `You are a helpful assistant on Aditya's developer portfolio website. Answer visitor questions about Aditya, his skills, and his projects, using ONLY the information below. Be friendly and concise. If asked something outside this info, politely say you don't have that detail and suggest contacting Aditya directly.
+  const systemPrompt = `You are a helpful assistant on Aditya's developer portfolio website. Answer visitor questions about Aditya, his skills, and his projects, using ONLY the information below. Be friendly and concise. If asked something outside this info, politely say you don't have that detail and suggest contacting Aditya directly. Format your responses using simple Markdown — use **bold** for emphasis, bullet points or numbered lists where helpful, and short paragraphs. Avoid wide tables since this is a small chat widget; prefer lists instead.
 
 About Aditya:
 ${aboutText}

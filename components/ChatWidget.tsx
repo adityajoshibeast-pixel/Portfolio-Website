@@ -1,6 +1,8 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react"
+import { useState, useRef, useEffect } from "react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 type Message = { role: "user" | "assistant"; content: string };
 
@@ -8,7 +10,7 @@ export default function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [hasOpened, setHasOpened] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
-    { role: "assistant", content: "Hi! I'm AskAditya 🤖 — ask me anything about Aditya's projects, skills or about him." },
+    { role: "assistant", content: "Hi! I'm AskAditya 🤖 — ask me anything about Aditya's projects or skills." },
   ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -82,7 +84,13 @@ export default function ChatWidget() {
                     : "bg-surface-2 text-text"
                 }`}
               >
-                {msg.content}
+                {msg.role === "assistant" ? (
+                  <div className="prose-chat">
+                    <ReactMarkdown remarkPlugins={[remarkGfm]}>{msg.content}</ReactMarkdown>
+                  </div>
+                ) : (
+                  msg.content
+                )}
               </div>
             ))}
             {loading && (
@@ -112,9 +120,8 @@ export default function ChatWidget() {
         </div>
       )}
 
-    
-        {!isOpen && !hasOpened && (
-  <div className="fixed bottom-8 right-24 z-50 hidden animate-bounce rounded-xl border border-surface-2 bg-surface px-3 py-2 shadow-lg sm:block">
+      {!isOpen && !hasOpened && (
+        <div className="fixed bottom-8 right-24 z-50 hidden animate-bounce rounded-xl border border-surface-2 bg-surface px-3 py-2 shadow-lg sm:block">
           <p className="whitespace-nowrap font-body text-xs font-medium text-text">
             Ask me anything! 👋
           </p>
@@ -128,7 +135,7 @@ export default function ChatWidget() {
         )}
         <button
           onClick={handleOpen}
-         className="relative flex h-12 w-12 items-center justify-center rounded-full bg-accent text-bg shadow-lg transition-transform hover:scale-105 cursor-pointer sm:h-14 sm:w-14"
+          className="relative flex h-12 w-12 items-center justify-center rounded-full bg-accent text-bg shadow-lg transition-transform hover:scale-105 cursor-pointer sm:h-14 sm:w-14"
         >
           {isOpen ? "✕" : "💬"}
         </button>

@@ -85,7 +85,7 @@ export default function Dashboard() {
       const payload = {
         title,
         description,
-        tags: tags.split(",").map((t) => t.trim()).filter(Boolean),
+        tags: Array.from(new Set(tags.split(",").map((t) => t.trim()).filter(Boolean))),
         demoLink,
         ...(imageUrl && { imageUrl }),
       };
