@@ -1,6 +1,5 @@
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
-import Google from "next-auth/providers/google";
 import bcrypt from "bcryptjs";
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
@@ -35,19 +34,13 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         return { id: "1", name: "Admin", role: "admin" };
       },
     }),
-    Google({
-      clientId: process.env.GOOGLE_CLIENT_ID!,
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
-    }),
   ],
   session: { strategy: "jwt" },
   pages: { signIn: "/admin/login" },
   secret: process.env.NEXTAUTH_SECRET,
   callbacks: {
-    async jwt({ token, user, account }) {
-      if (account?.provider === "google") {
-        token.role = "client";
-      } else if (user) {
+    async jwt({ token, user }) {
+      if (user) {
         token.role = (user as any).role || "admin";
       }
       return token;

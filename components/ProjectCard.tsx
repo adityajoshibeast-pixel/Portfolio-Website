@@ -8,7 +8,7 @@ type Project = {
 
 export default function ProjectCard({ project }: { project: Project }) {
   return (
-    <div className="group overflow-hidden rounded-2xl border border-surface-2 bg-surface transition-all hover:border-accent/40 hover:-translate-y-1">
+    <article className="project-card group overflow-hidden rounded-2xl border border-surface-2 bg-surface transition-all hover:border-accent/40 hover:-translate-y-1">
       <div className="aspect-video w-full overflow-hidden bg-surface-2">
         {project.imageUrl ? (
           <img
@@ -25,7 +25,7 @@ export default function ProjectCard({ project }: { project: Project }) {
 
       <div className="p-5">
         <h3 className="font-display text-lg font-semibold text-text">{project.title}</h3>
-        <p className="mt-2 font-body text-sm leading-relaxed text-muted">{project.description}</p>
+        <p className="mt-2 line-clamp-2 font-body text-sm leading-relaxed text-muted">{project.description}</p>
 
         <div className="mt-4 flex flex-wrap gap-2">
           {Array.from(new Set(project.tags || [])).map((tag, index) => (
@@ -41,6 +41,6 @@ export default function ProjectCard({ project }: { project: Project }) {
           </a>
         )}
       </div>
-    </div>
+    </article>
   );
 }

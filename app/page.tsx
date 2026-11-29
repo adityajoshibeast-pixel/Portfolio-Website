@@ -12,8 +12,8 @@ import Resume from "@/models/Resume";
 import Testimonial from "@/models/Testimonial";
 import FestiveOffer from "@/models/FestiveOffer";
 import Footer from "@/components/Footer";
+import MoreProjects from "@/components/MoreProjects";
 export const dynamic = "force-dynamic";
-import OrderChat from "@/components/OrderChat";
 
 async function getProjects() {
   await connectToDatabase();
@@ -101,7 +101,9 @@ export default async function Home() {
       <Navbar />
 
       <section className="mx-auto max-w-6xl px-6 pt-20 pb-16">
-        <div className="overflow-hidden rounded-2xl border border-surface-2 bg-surface shadow-2xl shadow-black/40">
+        <div className="hero-shell relative overflow-hidden rounded-2xl border border-surface-2 bg-surface shadow-2xl shadow-black/40">
+          <div className="hero-orb hero-orb-one" aria-hidden="true" />
+          <div className="hero-orb hero-orb-two" aria-hidden="true" />
           <div className="flex items-center gap-2 border-b border-surface-2 bg-surface-2/50 px-4 py-3">
             <span className="h-3 w-3 rounded-full bg-red-400/70"></span>
             <span className="h-3 w-3 rounded-full bg-yellow-400/70"></span>
@@ -109,7 +111,7 @@ export default async function Home() {
             <span className="ml-3 font-mono text-xs text-muted">hello.ts</span>
           </div>
 
-          <div className="p-8 sm:p-12">
+          <div className="hero-content relative p-8 sm:p-12">
             <p className="font-mono text-sm text-accent-2">const developer = {"{"}</p>
             <p className="mt-2 pl-4 font-display text-3xl font-semibold text-text sm:text-4xl">
               Name: <span className="text-accent">"Aditya"</span>,
@@ -156,16 +158,27 @@ export default async function Home() {
       )}
 
       <section id="projects" className="mx-auto max-w-6xl px-6 pb-24">
-        <h2 className="font-display text-2xl font-semibold text-text">Projects</h2>
-        <p className="mt-2 font-body text-muted">A few things I've built and shipped.</p>
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <p className="section-kicker">Selected work</p>
+            <h2 className="mt-2 font-display text-3xl font-semibold text-text sm:text-4xl">Projects</h2>
+          </div>
+          <span className="hidden font-mono text-xs text-muted sm:block">{projects.length.toString().padStart(2, "0")} builds</span>
+        </div>
+        <p className="mt-3 max-w-xl font-body text-muted">A few useful things I&apos;ve built and shipped.</p>
 
         {projects.length === 0 ? (
           <p className="mt-8 font-body text-sm text-muted">No projects added yet — check back soon.</p>
         ) : (
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {projects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
+          <div className="mt-8">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {projects.slice(0, 3).map((project, index) => (
+                <div key={project.id} className={index === 0 ? "lg:translate-y-8" : index === 2 ? "lg:-translate-y-4" : ""}>
+                  <ProjectCard project={project} />
+                </div>
+              ))}
+            </div>
+            <MoreProjects projects={projects.slice(3)} />
           </div>
         )}
       </section>
@@ -214,7 +227,6 @@ export default async function Home() {
       </footer>
 
       <ChatWidget />
-      <OrderChat />
       <Footer />
     </div>
   );
